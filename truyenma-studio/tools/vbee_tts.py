@@ -61,7 +61,7 @@ def main():
         body = {"text": it["text"], "voiceCode": a.voice, "mode": "async", "webhookUrl": hook, "outputFormat": "mp3", "speed": a.speed}
         try: res = req("POST", API, token, app, body)
         except urllib.error.HTTPError as e: sys.exit(f"Vbee POST failed for line {i + 1}: HTTP {e.code} {e.read()[:300]!r}")
-        rid = (res.get("result") or {}).get("request_id") or res.get("request_id") or (res.get("result") or {}).get("requestId")
+        rid = (res.get("result") or {}).get("request_id") or res.get("request_id") or (res.get("result") or {}).get("requestId") or res.get("requestId")
         if not rid: sys.exit(f"Vbee POST: no request id in response {str(res)[:300]}")
         t0 = time.time()
         while True:
