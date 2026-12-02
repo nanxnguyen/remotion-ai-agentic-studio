@@ -1,0 +1,59 @@
+name: Bao Ve Ca Dem Nha Xac Shorts Vbee Voice
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice_code:
+        description: 'Vbee voice code'
+        required: true
+        default: 'hn_male_phuthang_stor80dt_48k-fhg'
+      speed:
+        description: 'Narration speed (0.25 - 1.9)'
+        required: true
+        default: '1.00'
+
+permissions:
+  contents: read
+
+jobs:
+  vbee-voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        slug:
+          - short-1-loa-tang-4
+          - short-2-camera-so-3
+          - short-3-ngan-lanh-so-7
+    env:
+      VBEE_ACCESS_TOKEN: ${{ secrets.VBEE_ACCESS_TOKEN || secrets.VBEE_TOKEN || secrets.VBEE_API_KEY || secrets.VBEE_API_TOKEN }}
+      VBEE_APP_ID: ${{ secrets.VBEE_APP_ID || secrets.VBEE_APPID || secrets.VBEE_APPLICATION_ID }}
+      VBEE_WEBHOOK_URL: ${{ vars.VBEE_WEBHOOK_URL || 'https://example.com/horror-story-voice-callback' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg / FFprobe
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Generate Vbee narration for ${{ matrix.slug }}
+        run: |
+          set -euo pipefail
+          VOICE="${{ inputs.voice_code || 'hn_male_phuthang_stor80dt_48k-fhg' }}"
+          SPEED="${{ inputs.speed || '1.00' }}"
+          mkdir -p "out/vbee/${{ matrix.slug }}"
+          python3 truyenma-studio/tools/vbee_tts.py \
+            --script "docs/bao-ve-ca-dem-nha-xac/shorts/${{ matrix.slug }}/narration.txt" \
+            --out "out/vbee/${{ matrix.slug }}/voiceover.mp3" \
+            --voice "$VOICE" \
+            --speed "$SPEED" \
+            --gap 0.22 \
+            --para 0.45
+          ffprobe -v error -show_entries format=duration,size -of json "out/vbee/${{ matrix.slug }}/voiceover.mp3"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ matrix.slug }}-vbee
+          path: out/vbee/${{ matrix.slug }}/
+          retention-days: 14
+          if-no-files-found: error
