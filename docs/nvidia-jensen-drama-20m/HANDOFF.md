@@ -1,0 +1,15 @@
+# HANDOFF: nvidia-jensen-drama-20m (Ray Review plugin project `nvidia-jensen-drama-full` — v4)
+
+Date: 2026-12-13
+
+## Completed in v4
+- **Phase A (Fact-check & Legal Balance):** Verified all facts in `docs/nvidia-jensen-drama-20m/sources.md`. Corrected opening hook to `"Rời ghế CEO"` (President & CEO; Harvey C. Jones remained Chair), verified $189M forfeited equity and $1 base salary through FY2028, and added all **3 balancing facts** after the Alice Huang MSS suspicion segment in `narration-vbee.txt` and `input/script.txt`. Removed all unspoken numbers (`$600 tỷ`, `$26,8 tỷ`, `thuế quan 100%`, `200.000%`).
+- **Phase B (Whisper Alignment):** Ran `faster-whisper` via `tools/transcribe.py` + `tools/snap_words.py` (`4,787/5,599` words matched = **85%**; `ffmpeg silencedetect` median `|end - silence_start| = 0.033s <= 0.15s`).
+- **Phase C (Character Engine v3):** Upgraded `cast-cinema.js`, `face-cinema.js`, `director-cinema.js`, and `lint_cinema.py` with forehead hair locks (`jensen_silver_sweep` salt-and-pepper sweep), 4 body builds (`slim`, `broad`, `short`, `tall`), articulated hands with thumbs, Portrait closeup mode (`scale 1.75 * 1.62 = 2.84`, `y=0.57`), clear expression deltas (`shocked`, `angry`, `worried`, `smirk`), and intra-video cast trait uniqueness lint. Approved `cast_v4.png`.
+- **Phase D (Wikimedia Commons Media Audit):** Replaced all 4 unverified/wrong photos (`wall-street-nyse.jpg`, `datacenter-servers.jpg`, `white-house.jpg`, `sam-altman.jpg`) using Commons API + `fetch_media.py`, visually verified every file, and updated `assets/SOURCES.md` with exact licenses and authors.
+- **Phase E–F (Beat-Authored Shots & 12-Shot QA):** Created `tools/beats_to_shots.py` (+ `tests/test_beats_to_shots.py`) and `story/beats.json` (53 beats → 318 micro-shots, 98.4% 2D cast visibility, `lint_cinema.py` exit 0). Inspected and approved 12-shot `sheet_01.png` + `00:05`, `09:00`, `17:00` checkpoint frames.
+- **Phase G–H (Full v4 Render, Audio Master, 2D Thumbnail & Packaging):** Rendered 27,245 frames, upgraded `tools/mix_audio.py` with CC0 BGM (`-21 dB` + sidechain ducking), SFX (`stamp`, `hit`, `whoosh`), and 2-pass `loudnorm` (`-14 LUFS`, `TP <= -1 dBTP`). Built matching 2D thumbnail (`docs/nvidia-jensen-drama-20m/thumbnail-v4-2d.png`) and updated `youtube-title-description.txt` with real Whisper chapter timestamps and full CC BY/CC BY-SA credits.
+
+## Open Item / Pending User Decision
+- **Vbee Re-voice for the 3 newly added balancing sentences:** `input/voiceover.mp3` is still the pre-edit Vbee Minh Quân MP3 (`4,787/5,599 = 85%` Whisper match). To voice the 3 newly added Alice Huang balancing lines and `"Rời ghế CEO"` edits cleanly via `hn_male_phuthang_stor_24k-stl` (speed `1.05`), explicit user approval is needed to push a feature branch (not `main`) for GitHub Actions Vbee synthesis.
+- **YouTube Upload:** `out/ray-review-jensen-drama-v4.mp4` is ready locally for final user review before replacing/uploading in **private** mode (`HEM_CHUYEN_LA` / `@ray.review`).
