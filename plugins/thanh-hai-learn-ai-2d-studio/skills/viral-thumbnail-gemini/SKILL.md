@@ -1,6 +1,6 @@
 ---
 name: viral-thumbnail-gemini
-description: Tự động điều khiển `claude -p ... --chrome` dùng session Google Gemini đang đăng nhập sẵn (`Neon Cao`) để tạo thumbnail YouTube triệu view / CTR cao (chữ trắng distressed + đỏ rực + mũi tên đỏ + tia `!` vàng), kiểm tra trực quan và lưu đúng vào `docs/<slug>/thumbnail-youtube.png`.
+description: Tự động điều khiển `claude -p ... --chrome` dùng session Google Gemini đang đăng nhập sẵn (`Neon Cao`) để tạo thumbnail YouTube triệu view / CTR cao (chữ trắng distressed + đỏ rực + mũi tên đỏ + tia `!` vàng), kiểm tra trực quan và lưu đúng vào `docs/{slug}/thumbnail-youtube.png`.
 ---
 
 # Viral Thumbnail Gemini (`claude --chrome`)

@@ -1,0 +1,62 @@
+{
+  "title": "Jensen Huang NVIDIA: Quay Xe Sau 11 Ngày?",
+  "lang": "vi",
+  "aspect": "16:9",
+  "resolution": "1080p",
+  "fps": 24,
+  "captions": true,
+  "cornerChapterTag": false,
+  "tts": {
+    "provider": "vbee-gh-actions",
+    "voice": "hn_male_phuthang_stor_24k-stl",
+    "speed": 1.05
+  },
+  "audio": {
+    "bgm": [
+      "assets/bgm_documentary_cc0.wav"
+    ],
+    "bgmDb": -21,
+    "sfxDb": -10,
+    "lufs": -14.0,
+    "tp": -2.0
+  },
+  "presets": {
+    "founder-portrait": {
+      "defaultMood": "neon_tech",
+      "pacing": {
+        "normal": 1.0,
+        "tension": 1.06,
+        "reveal": 0.94
+      },
+      "minCustomSets": 8
+    },
+    "social-commentary": {
+      "defaultMood": "daylight",
+      "pacing": {
+        "normal": 1.02,
+        "tension": 1.08,
+        "reveal": 0.95
+      },
+      "minCustomSets": 8
+    },
+    "movie-breakdown": {
+      "defaultMood": "noir",
+      "pacing": {
+        "normal": 1.0,
+        "tension": 1.07,
+        "reveal": 0.92
+      },
+      "minCustomSets": 8
+    },
+    "history-drama": {
+      "defaultMood": "historical_ink",
+      "pacing": {
+        "normal": 1.02,
+        "tension": 1.08,
+        "reveal": 0.94
+      },
+      "minCustomSets": 8
+    }
+  },
+  "genre": "founder-portrait"
+}

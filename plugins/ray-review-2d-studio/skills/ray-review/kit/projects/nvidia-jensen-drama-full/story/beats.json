@@ -1,0 +1,1594 @@
+[
+  {
+    "id": "b01",
+    "from_text": "Rời ghế CEO. Mất gần hai trăm",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "shock",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "shock_freeze",
+      "who": [
+        "HUANG_CAPITOL"
+      ]
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/jensen-keynote.jpg",
+      "caption": "Rời ghế CEO sau khủng hoảng"
+    },
+    "overlays": [
+      {
+        "type": "news_card",
+        "headline": "RỜI GHẾ CEO — MẤT GẦN 200 TRIỆU ĐÔ",
+        "x": 0.5,
+        "y": 0.16
+      }
+    ]
+  },
+  {
+    "id": "b02",
+    "from_text": "Nghe như đoạn mở đầu của một",
+    "set": "ray_editorial_desk",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "present_keynote",
+      "who": [
+        "HOST"
+      ]
+    },
+    "media": {
+      "mode": "cutaway",
+      "src": "assets/jensen-keynote.jpg",
+      "caption": "CEO Nvidia cuối năm 2026"
+    }
+  },
+  {
+    "id": "b03",
+    "from_text": "Thế nhưng, cú sốc khiến cả Phố",
+    "set": "nyse_red_floor",
+    "cast": [
+      {
+        "id": "WALLST_TRADER",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "panic",
+        "speaking": true
+      },
+      {
+        "id": "HOST",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "shock",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "shock_freeze",
+      "who": [
+        "WALLST_TRADER"
+      ]
+    },
+    "media": {
+      "mode": "split_compare",
+      "src": "assets/wall-street-nyse.jpg",
+      "caption": "Phố Wall rúng động trước tin từ chức"
+    }
+  },
+  {
+    "id": "b04",
+    "from_text": "Chỉ vỏn vẹn mười một ngày sau",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "smug",
+        "speaking": true
+      },
+      {
+        "id": "KRESS_INTERIM",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "happy",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "handshake",
+      "who": [
+        "HUANG_KEYNOTE"
+      ],
+      "target": "KRESS_INTERIM"
+    },
+    "overlays": [
+      {
+        "type": "bubble",
+        "text": "Quay xe chỉ sau 11 ngày!",
+        "x": 0.5,
+        "y": 0.22
+      }
+    ]
+  },
+  {
+    "id": "b05",
+    "from_text": "Đừng tua qua đoạn này, bởi vì",
+    "set": "ray_editorial_desk",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "walk_talk",
+      "who": [
+        "HOST"
+      ]
+    }
+  },
+  {
+    "id": "b06",
+    "from_text": "Hãy tua thẳng tới ngày mười tháng",
+    "set": "dc_intelligence_room",
+    "cast": [
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      },
+      {
+        "id": "POWELL_EXEC",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "angry",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "debate",
+      "who": [
+        "POWELL_EXEC"
+      ],
+      "target": "HUANG_CAPITOL"
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/us-capitol.jpg",
+      "caption": "Phiên điều trần kín ngày 10 tháng 12"
+    }
+  },
+  {
+    "id": "b07",
+    "from_text": "Trước mặt các nghị sĩ của Ủy",
+    "set": "dc_intelligence_room",
+    "cast": [
+      {
+        "id": "US_SENATOR_CHAIR",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "angry",
+        "speaking": false
+      },
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "debate",
+      "who": [
+        "US_SENATOR_CHAIR"
+      ],
+      "target": "HUANG_CAPITOL"
+    },
+    "media": {
+      "mode": "split_compare",
+      "src": "assets/us-capitol.jpg",
+      "caption": "Hai đảng đồng thuận chất vấn CEO Nvidia"
+    }
+  },
+  {
+    "id": "b08",
+    "from_text": "Quả bom đầu tiên phát nổ vào",
+    "set": "ny_times_press",
+    "cast": [
+      {
+        "id": "NYT_REPORTER",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": true
+      },
+      {
+        "id": "HOST",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "shock",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "type_laptop",
+      "who": [
+        "NYT_REPORTER"
+      ]
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/jensen-jacket.jpg",
+      "caption": "Bài điều tra của New York Times"
+    },
+    "overlays": [
+      {
+        "type": "news_card",
+        "headline": "NEW YORK TIMES: BÀI ĐIỀU TRA GÂY CHẤN ĐỘNG",
+        "x": 0.5,
+        "y": 0.16
+      }
+    ]
+  },
+  {
+    "id": "b09",
+    "from_text": "Khoan đã. Nếu câu chuyện chỉ dừng",
+    "set": "ny_times_press",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": true
+      },
+      {
+        "id": "NYT_REPORTER",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "point_chart",
+      "who": [
+        "HOST"
+      ]
+    }
+  },
+  {
+    "id": "b10",
+    "from_text": "Bởi vì đằng sau cái tên Alice",
+    "set": "singapore_hub_map",
+    "cast": [
+      {
+        "id": "SG_BROKER",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "smug",
+        "speaking": true
+      },
+      {
+        "id": "NYT_REPORTER",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "walk_talk",
+      "who": [
+        "SG_BROKER"
+      ]
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/singapore-skyline.jpg",
+      "caption": "Megaspeed tại Singapore và ba lớp rủi ro"
+    }
+  },
+  {
+    "id": "b11",
+    "from_text": "Hãy dừng lại một giây để thấy",
+    "set": "singapore_hub_map",
+    "cast": [
+      {
+        "id": "SG_BROKER",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      },
+      {
+        "id": "POWELL_EXEC",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "angry",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "debate",
+      "who": [
+        "POWELL_EXEC"
+      ],
+      "target": "SG_BROKER"
+    },
+    "media": {
+      "mode": "split_compare",
+      "src": "assets/singapore-skyline.jpg",
+      "caption": "Nút thắt kiểm soát xuất khẩu chip AI"
+    }
+  },
+  {
+    "id": "b12",
+    "from_text": "Theo các nguồn tin tình báo được",
+    "set": "dc_intelligence_room",
+    "cast": [
+      {
+        "id": "POWELL_EXEC",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "angry",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "point_chart",
+      "who": [
+        "POWELL_EXEC"
+      ]
+    },
+    "media": {
+      "mode": "blurred_broll",
+      "src": "assets/us-capitol.jpg",
+      "caption": "Nghi vấn an ninh tại Washington"
+    }
+  },
+  {
+    "id": "b13",
+    "from_text": "Tuy nhiên, để nhìn câu chuyện một",
+    "set": "ray_editorial_desk",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "present_keynote",
+      "who": [
+        "HOST"
+      ]
+    },
+    "overlays": [
+      {
+        "type": "checklist",
+        "items": [
+          "Cáo trạng không nêu tên",
+          "Trung Quốc phủ nhận",
+          "Tuyên thệ trước Thượng viện"
+        ],
+        "x": 0.5,
+        "y": 0.22
+      }
+    ]
+  },
+  {
+    "id": "b14",
+    "from_text": "Hãy thử đặt câu hỏi mà mọi",
+    "set": "ny_times_press",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "walk_talk",
+      "who": [
+        "HOST"
+      ]
+    }
+  },
+  {
+    "id": "b15",
+    "from_text": "Khi cuộc rà soát nội bộ và",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "BOARD_DIRECTOR",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "sit_table",
+      "who": [
+        "BOARD_DIRECTOR",
+        "HUANG_KEYNOTE"
+      ]
+    }
+  },
+  {
+    "id": "b16",
+    "from_text": "Một người đứng đầu có quan hệ",
+    "set": "white_house_briefing",
+    "cast": [
+      {
+        "id": "US_SENATOR_CHAIR",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "angry",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "sad",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "debate",
+      "who": [
+        "US_SENATOR_CHAIR"
+      ],
+      "target": "HUANG_CAPITOL"
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/white-house.jpg",
+      "caption": "Áp lực từ cơ quan lập pháp Mỹ"
+    }
+  },
+  {
+    "id": "b17",
+    "from_text": "Ngày mười một tháng mười một năm",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "sad",
+        "speaking": true
+      },
+      {
+        "id": "BOARD_DIRECTOR",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "sign_contract",
+      "who": [
+        "HUANG_KEYNOTE"
+      ],
+      "target": "BOARD_DIRECTOR"
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/jensen-keynote.jpg",
+      "caption": "Lá đơn từ chức ngày 11 tháng 11"
+    }
+  },
+  {
+    "id": "b18",
+    "from_text": "Chỉ sau một nét bút, người đàn",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "sad",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "shock_freeze",
+      "who": [
+        "HUANG_CAPITOL"
+      ]
+    },
+    "overlays": [
+      {
+        "type": "news_card",
+        "headline": "TƯỚC BỎ 189 TRIỆU ĐÔ CỔ PHIẾU THƯỞNG",
+        "x": 0.5,
+        "y": 0.16
+      }
+    ]
+  },
+  {
+    "id": "b19",
+    "from_text": "Trên sàn chứng khoán Mỹ, bảng điện",
+    "set": "nyse_red_floor",
+    "cast": [
+      {
+        "id": "WALLST_TRADER",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "panic",
+        "speaking": true
+      },
+      {
+        "id": "HOST",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "shock_freeze",
+      "who": [
+        "WALLST_TRADER"
+      ]
+    },
+    "media": {
+      "mode": "cutaway",
+      "src": "assets/wall-street-nyse.jpg",
+      "caption": "Bảng điện Phố Wall chao đảo"
+    }
+  },
+  {
+    "id": "b20",
+    "from_text": "Thứ họ đặt cược hàng nghìn tỷ",
+    "set": "nyse_red_floor",
+    "cast": [
+      {
+        "id": "WALLST_TRADER",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      },
+      {
+        "id": "KRESS_INTERIM",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "point_chart",
+      "who": [
+        "KRESS_INTERIM"
+      ]
+    },
+    "media": {
+      "mode": "split_compare",
+      "src": "assets/wall-street-nyse.jpg",
+      "caption": "Niềm tin vào người kiến tạo hệ sinh thái"
+    }
+  },
+  {
+    "id": "b21",
+    "from_text": "Giữa cơn bão cấp mười hai ấy,",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "KRESS_INTERIM",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "type_laptop",
+      "who": [
+        "KRESS_INTERIM"
+      ]
+    }
+  },
+  {
+    "id": "b22",
+    "from_text": "Nếu bộ phim này có một nhân",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "KRESS_INTERIM",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      },
+      {
+        "id": "HOST",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "present_keynote",
+      "who": [
+        "KRESS_INTERIM"
+      ]
+    },
+    "overlays": [
+      {
+        "type": "news_card",
+        "headline": "COLETTE KRESS: TỔNG GIÁM ĐỐC TẠM QUYỀN",
+        "x": 0.5,
+        "y": 0.16
+      }
+    ]
+  },
+  {
+    "id": "b23",
+    "from_text": "Mặt trận thứ nhất là trấn an",
+    "set": "nyse_red_floor",
+    "cast": [
+      {
+        "id": "KRESS_INTERIM",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      },
+      {
+        "id": "WALLST_TRADER",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "walk_talk",
+      "who": [
+        "KRESS_INTERIM"
+      ],
+      "target": "WALLST_TRADER"
+    }
+  },
+  {
+    "id": "b24",
+    "from_text": "Và mặt trận thứ ba, thầm lặng",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "KRESS_INTERIM",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      },
+      {
+        "id": "BOARD_DIRECTOR",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "sit_table",
+      "who": [
+        "KRESS_INTERIM",
+        "BOARD_DIRECTOR"
+      ]
+    }
+  },
+  {
+    "id": "b25",
+    "from_text": "Để thấy mười một ngày ấy sinh",
+    "set": "white_house_briefing",
+    "cast": [
+      {
+        "id": "KRESS_INTERIM",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      },
+      {
+        "id": "POWELL_EXEC",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "debate",
+      "who": [
+        "KRESS_INTERIM"
+      ],
+      "target": "POWELL_EXEC"
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/white-house.jpg",
+      "caption": "Giữ vững con tàu trong 11 ngày bão tố"
+    }
+  },
+  {
+    "id": "b26",
+    "from_text": "Và lúc này, một bí mật trong",
+    "set": "stanford_silicon_hall",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "point_chart",
+      "who": [
+        "HOST"
+      ]
+    }
+  },
+  {
+    "id": "b27",
+    "from_text": "Trong thời bình, mô hình phẳng ấy",
+    "set": "rubin_fleet_lab",
+    "cast": [
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "happy",
+        "speaking": true
+      },
+      {
+        "id": "BOARD_DIRECTOR",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "present_keynote",
+      "who": [
+        "HUANG_KEYNOTE"
+      ]
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/datacenter-servers.jpg",
+      "caption": "Mô hình tổ chức phẳng không tầng trung gian"
+    }
+  },
+  {
+    "id": "b28",
+    "from_text": "Từ ngày mười một đến ngày hai",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "BOARD_DIRECTOR",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      },
+      {
+        "id": "KRESS_INTERIM",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "debate",
+      "who": [
+        "BOARD_DIRECTOR"
+      ],
+      "target": "KRESS_INTERIM"
+    }
+  },
+  {
+    "id": "b29",
+    "from_text": "Một bên là thực tế phũ phàng:",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "BOARD_DIRECTOR",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      },
+      {
+        "id": "HOST",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "sit_table",
+      "who": [
+        "BOARD_DIRECTOR"
+      ]
+    }
+  },
+  {
+    "id": "b30",
+    "from_text": "Ngày hai mươi ba tháng mười một",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "happy",
+        "speaking": true
+      },
+      {
+        "id": "BOARD_DIRECTOR",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "happy",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "handshake",
+      "who": [
+        "HUANG_KEYNOTE"
+      ],
+      "target": "BOARD_DIRECTOR"
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/jensen-jacket.jpg",
+      "caption": "Ngày 23 tháng 11: Nhất trí phục chức"
+    },
+    "overlays": [
+      {
+        "type": "news_card",
+        "headline": "PHỤC CHỨC CHỦ TỊCH KIÊM TỔNG GIÁM ĐỐC",
+        "x": 0.5,
+        "y": 0.16
+      }
+    ]
+  },
+  {
+    "id": "b31",
+    "from_text": "Nhưng tất nhiên, ông không thể cứ",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      },
+      {
+        "id": "KRESS_INTERIM",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "sign_contract",
+      "who": [
+        "HUANG_CAPITOL"
+      ],
+      "target": "KRESS_INTERIM"
+    }
+  },
+  {
+    "id": "b32",
+    "from_text": "Theo bản thỏa thuận mới này, lương",
+    "set": "stanford_silicon_hall",
+    "cast": [
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "sad",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "sign_contract",
+      "who": [
+        "HUANG_CAPITOL"
+      ]
+    },
+    "overlays": [
+      {
+        "type": "news_card",
+        "headline": "LƯƠNG CƠ BẢN 1 USD TỚI HẾT NĂM TÀI CHÍNH 2028",
+        "x": 0.5,
+        "y": 0.16
+      }
+    ]
+  },
+  {
+    "id": "b33",
+    "from_text": "Với một tỷ phú đang nắm giữ",
+    "set": "ray_editorial_desk",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "smug",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "point_chart",
+      "who": [
+        "HOST"
+      ]
+    },
+    "media": {
+      "mode": "blurred_broll",
+      "src": "assets/jensen-keynote.jpg",
+      "caption": "Phép tính cổ phần của tỷ phú sáng lập"
+    }
+  },
+  {
+    "id": "b34",
+    "from_text": "Vậy thì tại sao hội đồng quản",
+    "set": "ray_editorial_desk",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "present_keynote",
+      "who": [
+        "HOST"
+      ]
+    }
+  },
+  {
+    "id": "b35",
+    "from_text": "Thế nhưng, nếu bạn tưởng màn quay",
+    "set": "dc_intelligence_room",
+    "cast": [
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      },
+      {
+        "id": "POWELL_EXEC",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "angry",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "debate",
+      "who": [
+        "POWELL_EXEC"
+      ],
+      "target": "HUANG_CAPITOL"
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/us-capitol.jpg",
+      "caption": "Mặt trận Washington đầu tháng 12"
+    }
+  },
+  {
+    "id": "b36",
+    "from_text": "Không còn chiếc áo khoác da đen",
+    "set": "dc_intelligence_room",
+    "cast": [
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "sit_table",
+      "who": [
+        "HUANG_CAPITOL"
+      ]
+    }
+  },
+  {
+    "id": "b37",
+    "from_text": "Trước mặt ông lần lượt là các",
+    "set": "dc_intelligence_room",
+    "cast": [
+      {
+        "id": "US_SENATOR_CHAIR",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "angry",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "debate",
+      "who": [
+        "US_SENATOR_CHAIR"
+      ],
+      "target": "HUANG_CAPITOL"
+    },
+    "media": {
+      "mode": "split_compare",
+      "src": "assets/us-capitol.jpg",
+      "caption": "Thượng viện và Hạ viện cùng chất vấn"
+    }
+  },
+  {
+    "id": "b38",
+    "from_text": "Lời thừa nhận thứ nhất là một",
+    "set": "white_house_briefing",
+    "cast": [
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "sad",
+        "speaking": true
+      },
+      {
+        "id": "POWELL_EXEC",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "shock_freeze",
+      "who": [
+        "HUANG_CAPITOL"
+      ]
+    }
+  },
+  {
+    "id": "b39",
+    "from_text": "Nhưng lời thừa nhận thứ hai mới",
+    "set": "singapore_hub_map",
+    "cast": [
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      },
+      {
+        "id": "SG_BROKER",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "panic",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "point_chart",
+      "who": [
+        "HUANG_CAPITOL"
+      ]
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/singapore-skyline.jpg",
+      "caption": "Lỗ hổng máy chủ chứa chip xuất sang Trung Quốc"
+    }
+  },
+  {
+    "id": "b40",
+    "from_text": "Và để chứng minh rằng tập đoàn",
+    "set": "rubin_fleet_lab",
+    "cast": [
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      },
+      {
+        "id": "HOST",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "present_keynote",
+      "who": [
+        "HUANG_KEYNOTE"
+      ]
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/datacenter-servers.jpg",
+      "caption": "Chuyển từ bán đứt sang cho thuê giám sát"
+    }
+  },
+  {
+    "id": "b41",
+    "from_text": "Giờ đây, bắt đầu từ thế hệ",
+    "set": "rubin_fleet_lab",
+    "cast": [
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "happy",
+        "speaking": true
+      },
+      {
+        "id": "BOARD_DIRECTOR",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "point_chart",
+      "who": [
+        "HUANG_KEYNOTE"
+      ]
+    },
+    "media": {
+      "mode": "cutaway",
+      "src": "assets/datacenter-servers.jpg",
+      "caption": "Thế hệ siêu máy tính Vera Rubin gắn định vị"
+    }
+  },
+  {
+    "id": "b42",
+    "from_text": "Hãy nhìn bức tranh toàn cảnh ấy",
+    "set": "white_house_briefing",
+    "cast": [
+      {
+        "id": "POWELL_EXEC",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "angry",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_CAPITOL",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "debate",
+      "who": [
+        "POWELL_EXEC"
+      ],
+      "target": "HUANG_CAPITOL"
+    },
+    "media": {
+      "mode": "blurred_broll",
+      "src": "assets/white-house.jpg",
+      "caption": "Cuộc điều tra của SEC, DOJ và Bộ Thương mại"
+    }
+  },
+  {
+    "id": "b43",
+    "from_text": "Bây giờ, gác lại tất cả những",
+    "set": "stanford_silicon_hall",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "walk_talk",
+      "who": [
+        "HOST"
+      ]
+    }
+  },
+  {
+    "id": "b44",
+    "from_text": "Năm một nghìn chín trăm tám mươi",
+    "set": "stanford_silicon_hall",
+    "cast": [
+      {
+        "id": "JOBS_FOUNDER",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "sad",
+        "speaking": true
+      },
+      {
+        "id": "HOST",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "present_keynote",
+      "who": [
+        "JOBS_FOUNDER"
+      ]
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/steve-jobs.jpg",
+      "caption": "Steve Jobs rời Apple năm 1985"
+    },
+    "overlays": [
+      {
+        "type": "vs_split",
+        "headline": "STEVE JOBS 1985 vs SAM ALTMAN 2023",
+        "x": 0.5,
+        "y": 0.16
+      }
+    ]
+  },
+  {
+    "id": "b45",
+    "from_text": "Năm hai nghìn hai mươi ba, hội",
+    "set": "stanford_silicon_hall",
+    "cast": [
+      {
+        "id": "ALTMAN_FOUNDER",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "shock",
+        "speaking": true
+      },
+      {
+        "id": "HOST",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "debate",
+      "who": [
+        "ALTMAN_FOUNDER"
+      ],
+      "target": "HOST"
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/sam-altman.jpg",
+      "caption": "Sam Altman bị miễn nhiệm năm 2023"
+    }
+  },
+  {
+    "id": "b46",
+    "from_text": "Và cuối năm hai nghìn không trăm",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      },
+      {
+        "id": "ALTMAN_FOUNDER",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "walk_talk",
+      "who": [
+        "HUANG_KEYNOTE"
+      ],
+      "target": "ALTMAN_FOUNDER"
+    }
+  },
+  {
+    "id": "b47",
+    "from_text": "Trong kỹ thuật hệ thống, rủi ro",
+    "set": "rubin_fleet_lab",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "worried",
+        "speaking": true
+      },
+      {
+        "id": "DEEPSEEK_ENGINEER",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "smug",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "type_laptop",
+      "who": [
+        "DEEPSEEK_ENGINEER"
+      ]
+    }
+  },
+  {
+    "id": "b48",
+    "from_text": "Bài học thứ nhất: năng lực lõi",
+    "set": "ray_editorial_desk",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "happy",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "present_keynote",
+      "who": [
+        "HOST"
+      ]
+    }
+  },
+  {
+    "id": "b49",
+    "from_text": "Khi bạn còn là một nhân viên",
+    "set": "stanford_silicon_hall",
+    "cast": [
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "happy",
+        "speaking": true
+      },
+      {
+        "id": "HOST",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "happy",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "wash_dishes",
+      "who": [
+        "HUANG_KEYNOTE"
+      ]
+    },
+    "media": {
+      "mode": "blurred_broll",
+      "src": "assets/jensen-jacket.jpg",
+      "caption": "Từ người phụ việc đến kiến trúc sư AI"
+    }
+  },
+  {
+    "id": "b50",
+    "from_text": "Người được trao hơn ba mươi lăm",
+    "set": "ray_editorial_desk",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "point_chart",
+      "who": [
+        "HOST"
+      ]
+    }
+  },
+  {
+    "id": "b51",
+    "from_text": "Mười một ngày chấn động cuối năm",
+    "set": "nvda_crisis_hq",
+    "cast": [
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": true
+      },
+      {
+        "id": "KRESS_INTERIM",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "sign_contract",
+      "who": [
+        "HUANG_KEYNOTE"
+      ],
+      "target": "KRESS_INTERIM"
+    },
+    "media": {
+      "mode": "polaroid",
+      "src": "assets/jensen-keynote.jpg",
+      "caption": "Bản hợp đồng 1 đô và Vera Rubin"
+    }
+  },
+  {
+    "id": "b52",
+    "from_text": "Theo bạn, quyết định đưa ông Jensen",
+    "set": "ray_editorial_desk",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.34,
+        "y": 0.66,
+        "expr": "skeptic",
+        "speaking": true
+      },
+      {
+        "id": "HUANG_KEYNOTE",
+        "x": 0.68,
+        "y": 0.66,
+        "expr": "neutral",
+        "speaking": false
+      }
+    ],
+    "do": {
+      "type": "walk_talk",
+      "who": [
+        "HOST"
+      ]
+    },
+    "overlays": [
+      {
+        "type": "bubble",
+        "text": "Bạn đánh giá thế nào?",
+        "x": 0.34,
+        "y": 0.22
+      }
+    ]
+  },
+  {
+    "id": "b53",
+    "from_text": "Hãy để lại quan điểm thẳng thắn",
+    "set": "ray_editorial_desk",
+    "cast": [
+      {
+        "id": "HOST",
+        "x": 0.5,
+        "y": 0.66,
+        "expr": "happy",
+        "speaking": true
+      }
+    ],
+    "do": {
+      "type": "present_keynote",
+      "who": [
+        "HOST"
+      ]
+    }
+  }
+]
