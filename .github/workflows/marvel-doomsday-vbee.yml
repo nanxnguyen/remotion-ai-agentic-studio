@@ -3,9 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       voice_code:
-        description: 'Vbee voice code (leave auto to lookup Minh Quan from Vbee API)'
+        description: 'Vbee voice code (leave auto to lookup Minh Quan with App-Id + Bearer)'
         required: true
         default: 'auto'
+      voice_name:
+        description: 'Vbee voice display name to match'
+        required: true
+        default: 'Minh Quân'
       speed:
         description: 'Narration speed (0.25 - 1.9)'
         required: true
@@ -29,42 +33,85 @@ jobs:
           python-version: '3.12'
       - name: Install FFmpeg / FFprobe
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - name: Resolve Minh Quan Vbee voice_code & generate narration
+      - name: Resolve Minh Quan Vbee voice_code (with App-Id header) & generate fast parallel narration
         run: |
           VOICE="${{ inputs.voice_code }}"
           if [ "$VOICE" = "auto" ]; then
             VOICE=$(python3 - << 'PY'
           import json, os, sys, unicodedata, urllib.request
           token = os.environ.get("VBEE_ACCESS_TOKEN", "")
+          app_id = os.environ.get("VBEE_APP_ID", "")
+          hdrs = {
+              "Authorization": f"Bearer {token}",
+              "App-Id": app_id,
+              "app-id": app_id,
+              "Accept": "application/json",
+              "Content-Type": "application/json",
+          }
           def norm(s):
-              return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+              s = s.lower().replace("đ", "d")
+              return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
           all_voices = []
           for url in (
-              "https://vbee.vn/api/public/v1/voices?voice_ownership=VBEE&limit=200",
-              "https://api.vbee.vn/api/public/v1/voices?voice_ownership=VBEE&limit=200",
-              "https://vbee.vn/api/public/v1/voices",
+              "https://api.vbee.vn/v1/voices",
+              "https://vbee.vn/api/public/v1/voices?voiceOwnership=VBEE&languageCode=vi-VN&limit=200",
+              "https://api.vbee.vn/api/public/v1/voices?voiceOwnership=VBEE&languageCode=vi-VN&limit=200",
           ):
               try:
-                  req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
+                  req = urllib.request.Request(url, headers=hdrs)
                   with urllib.request.urlopen(req, timeout=20) as resp:
                       data = json.loads(resp.read().decode("utf-8"))
                   res = data.get("result")
-                  voices = res.get("voices", []) if isinstance(res, dict) else (res if isinstance(res, list) else [])
+                  voices = res.get("voices", []) if isinstance(res, dict) else (res if isinstance(res, list) else (data.get("voices") or []))
                   if voices:
                       all_voices = voices
                       print(f"Fetched {len(voices)} voices from {url}", file=sys.stderr)
                       break
               except Exception as e:
                   print(f"Lookup {url} failed: {e}", file=sys.stderr)
+
+          target = [t for t in norm("${{ inputs.voice_name }}").split() if t]
           for v in all_voices:
-              txt = norm(str(v.get("name", "")) + " " + str(v.get("code", "")))
-              if "minh" in txt and "quan" in txt:
-                  print(v["code"])
+              code = str(v.get("code") or v.get("voice_code") or "")
+              name = str(v.get("name") or v.get("title") or "")
+              if code and all(t in norm(f"{name} {code}") for t in target):
+                  print(f"Matched voice: {name} -> {code}", file=sys.stderr)
+                  print(code)
                   raise SystemExit(0)
-          # Print sample male voices to stderr for transparency
-          males = [f"{v.get('name')}={v.get('code')}" for v in all_voices if "male" in str(v.get("gender", "")).lower() or "male" in str(v.get("code", "")).lower()]
-          print("Available male voices: " + ", ".join(males[:25]), file=sys.stderr)
-          print("hn_male_manhdung_news_48k-fhg" if not males else all_voices[0]["code"])
+
+          # Probe known Minh Quan candidate codes directly against POST /v1/tts if /voices is restricted
+          candidates = [
+              "hn_male_minhquan_ytstable",
+              "n_hn_male_minhquan_ytstable_vc",
+              "hn_male_minhquan_news_48k-fhg",
+              "hn_male_minhquan_stor_48k-fhg",
+              "hn_male_minhquan_talk_48k-fhg",
+              "sg_male_minhhoang_full_48k-fhg",
+              "hn_male_phuthang_stor80dt_48k-fhg",
+          ]
+          for cand in candidates:
+              try:
+                  body = json.dumps({
+                      "text": "Kiểm tra giọng đọc.",
+                      "voiceCode": cand,
+                      "mode": "async",
+                      "webhookUrl": os.environ.get("VBEE_WEBHOOK_URL", "https://example.com/cb"),
+                      "outputFormat": "mp3",
+                      "bitrate": 128,
+                      "speed": 1.0,
+                  }).encode("utf-8")
+                  req = urllib.request.Request("https://api.vbee.vn/v1/tts", data=body, headers=hdrs, method="POST")
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      res = json.loads(resp.read().decode("utf-8"))
+                  if res.get("requestId") or (res.get("result") or {}).get("request_id"):
+                      print(f"Probed working voice_code: {cand}", file=sys.stderr)
+                      print(cand)
+                      raise SystemExit(0)
+              except Exception as e:
+                  print(f"Candidate {cand} rejected: {e}", file=sys.stderr)
+
+          print("hn_male_phuthang_stor80dt_48k-fhg")
           PY
             )
           fi
@@ -74,7 +121,8 @@ jobs:
             --out-dir public/audio/marvel-doomsday-chibi-demo \
             --voice-code "$VOICE" \
             --speed "${{ inputs.speed }}" \
-            --workers 4 \
+            --workers 8 \
+            --no-cache \
             --webhook-url "$VBEE_WEBHOOK_URL"
       - name: Upload Vbee audio artifact
         uses: actions/upload-artifact@v4

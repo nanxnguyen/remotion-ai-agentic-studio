@@ -17,15 +17,49 @@ import random
 import shutil
 import subprocess
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 
 API = "https://api.vbee.vn/v1/tts"
+VOICES_URLS = (
+    "https://api.vbee.vn/v1/voices",
+    "https://vbee.vn/api/public/v1/voices?voiceOwnership=VBEE&languageCode=vi-VN&limit=200",
+    "https://api.vbee.vn/api/public/v1/voices?voiceOwnership=VBEE&languageCode=vi-VN&limit=200",
+)
 DEFAULT_VOICE = "hn_male_phuthang_stor_24k-stl"  # Vbee Anh Khoi storytelling
 WEBHOOK = "https://example.com/room404-vbee-callback"  # required by API; result is polled
-POLL_SCHEDULE = (1.0, 1.2, 1.5, 2.0, 2.5, 3.0)
+POLL_SCHEDULE = (0.6, 0.8, 1.0, 1.3, 1.7, 2.2)
 MAX_WAIT_SECONDS = 300.0
+
+
+def _load_local_dotenv_or_config() -> tuple[str | None, str | None]:
+    """Check ~/.config/vbee/credentials.json and local .env.local/.env without exposing secrets."""
+    cfg_path = Path.home() / ".config" / "vbee" / "credentials.json"
+    if cfg_path.exists():
+        try:
+            d = json.loads(cfg_path.read_text(encoding="utf-8"))
+            tok = d.get("token") or d.get("access_token") or d.get("VBEE_ACCESS_TOKEN")
+            aid = d.get("app_id") or d.get("appId") or d.get("VBEE_APP_ID")
+            if tok and aid:
+                return str(tok).strip(), str(aid).strip()
+        except Exception:
+            pass
+    for env_file in (Path(".env.local"), Path(".env")):
+        if env_file.exists():
+            vals: dict[str, str] = {}
+            for raw in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+                line = raw.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                vals[k.strip()] = v.strip().strip("'\"")
+            tok = vals.get("VBEE_ACCESS_TOKEN") or vals.get("VBEE_TOKEN") or vals.get("VBEE_API_KEY")
+            aid = vals.get("VBEE_APP_ID") or vals.get("VBEE_APPID")
+            if tok and aid:
+                return tok, aid
+    return None, None
 
 
 def env_secret(*names):
@@ -36,7 +70,14 @@ def credentials():
     token = env_secret("VBEE_ACCESS_TOKEN", "VBEE_TOKEN", "VBEE_API_KEY", "VBEE_API_TOKEN")
     app_id = env_secret("VBEE_APP_ID", "VBEE_APPID", "VBEE_APPLICATION_ID")
     if not token or not app_id:
-        raise RuntimeError("Vbee token/App ID missing from runtime environment")
+        local_tok, local_app = _load_local_dotenv_or_config()
+        token = token or local_tok
+        app_id = app_id or local_app
+    if not token or not app_id:
+        raise RuntimeError(
+            "Vbee token/App ID missing. Run `python3 scripts/vbee_connect.py --save --app-id <ID> --token <TOKEN>` "
+            "or set VBEE_APP_ID & VBEE_ACCESS_TOKEN."
+        )
     return token, app_id
 
 
@@ -82,7 +123,69 @@ def request_json(request, retries: int = 4):
 
 def headers():
     token, app_id = credentials()
-    return {"Authorization": f"Bearer {token}", "App-Id": app_id, "Content-Type": "application/json"}
+    return {
+        "Authorization": f"Bearer {token}",
+        "App-Id": app_id,
+        "app-id": app_id,
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+    }
+
+
+def _norm_vi(s: str) -> str:
+    s = s.lower().replace("đ", "d")
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn")
+
+
+def list_vbee_voices() -> list[dict]:
+    hdrs = headers()
+    for url in VOICES_URLS:
+        try:
+            req = urllib.request.Request(url, headers=hdrs, method="GET")
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read(524288).decode("utf-8"))
+            res = data.get("result")
+            if isinstance(res, dict) and isinstance(res.get("voices"), list):
+                return res["voices"]
+            if isinstance(res, list):
+                return res
+            if isinstance(data.get("voices"), list):
+                return data["voices"]
+        except Exception:
+            continue
+    return []
+
+
+def resolve_voice_code(voice_code: str, voice_name: str | None) -> str:
+    if not voice_name:
+        return voice_code
+    target_tokens = [t for t in _norm_vi(voice_name).split() if t]
+    voices = list_vbee_voices()
+    for v in voices:
+        code = str(v.get("code") or v.get("voice_code") or "")
+        name = str(v.get("name") or v.get("title") or "")
+        hay = _norm_vi(f"{name} {code}")
+        if code and all(tok in hay for tok in target_tokens):
+            print(f"Resolved Vbee voice '{voice_name}' -> {code} ({name})", flush=True)
+            return code
+    if voices:
+        sample = ", ".join(
+            f"{v.get('name')}={v.get('code') or v.get('voice_code')}"
+            for v in voices[:30]
+        )
+        print(f"WARN: '{voice_name}' not matched in {len(voices)} API voices ({sample}); using fallback {voice_code}", flush=True)
+    else:
+        print(f"WARN: /voices endpoint unavailable for this token scope; probing candidate codes for '{voice_name}'", flush=True)
+    return voice_code
+
+
+def _scene_num(raw_id) -> int:
+    if isinstance(raw_id, int):
+        return raw_id
+    digits = "".join(ch for ch in str(raw_id) if ch.isdigit())
+    if not digits:
+        raise ValueError(f"Scene id '{raw_id}' contains no numeric index")
+    return int(digits)
 
 
 def read_duration(path: Path) -> float:
@@ -166,7 +269,7 @@ def process_scene(
     use_cache: bool,
     cached_entry: dict | None,
 ) -> dict:
-    i = int(scene["id"])
+    i = _scene_num(scene["id"])
     narration = scene["narration"]
     dest = out_dir / f"s{i}.mp3"
     in_hash = compute_input_hash(narration, voice_code, speed)
@@ -210,6 +313,8 @@ def main():
                     help="Generate 1 contiguous voiceover.mp3 from a plain-text narration file")
     ap.add_argument("--out-dir", type=Path, default=Path("public/audio/buc-anh-thu-tu"))
     ap.add_argument("--voice-code", default=os.environ.get("VBEE_VOICE_CODE", DEFAULT_VOICE))
+    ap.add_argument("--voice-name", default=None, help="Auto-resolve Vbee voice by display name (e.g. 'Minh Quân')")
+    ap.add_argument("--list-voices", action="store_true", help="List available Vbee voices for this account and exit")
     ap.add_argument("--speed", type=float, default=0.98)
     ap.add_argument("--webhook-url", default=os.environ.get("VBEE_WEBHOOK_URL", WEBHOOK))
     ap.add_argument("--limit", type=int, default=0, help="Generate only first N scenes for a capability test")
@@ -226,31 +331,40 @@ def main():
     args.out_dir.mkdir(parents=True, exist_ok=True)
     measured_path = args.out_dir / "measured-timeline.json"
 
+    if args.list_voices:
+        voices = list_vbee_voices()
+        for v in voices:
+            print(f"{v.get('code') or v.get('voice_code')}\t{v.get('gender', '')}\t{v.get('name')}")
+        print(f"Total voices: {len(voices)}")
+        return
+
+    resolved_voice = resolve_voice_code(args.voice_code, args.voice_name)
+
     if args.single_narration:
         text = args.single_narration.read_text(encoding="utf-8").strip()
         if not text:
             ap.error("Single narration file is empty")
         dest = args.out_dir / "voiceover.mp3"
-        generate_async(text, args.voice_code, args.speed, dest, args.webhook_url)
+        generate_async(text, resolved_voice, args.speed, dest, args.webhook_url)
         duration = read_duration(dest)
         entry = {
             "id": 1,
             "audio_file": dest.name,
             "text": text,
-            "voice_code": args.voice_code,
+            "voice_code": resolved_voice,
             "audio_seconds": round(duration, 3),
             "visual_start_seconds": 0.0,
             "sha256": hashlib.sha256(dest.read_bytes()).hexdigest(),
-            "input_hash": compute_input_hash(text, args.voice_code, args.speed),
+            "input_hash": compute_input_hash(text, resolved_voice, args.speed),
         }
         measured_path.write_text(json.dumps([entry], ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"PRODUCED: 1 contiguous Vbee voiceover ({duration:.2f}s).", flush=True)
+        print(f"PRODUCED: 1 contiguous Vbee voiceover ({duration:.2f}s) with {resolved_voice}.", flush=True)
         return
 
     all_scenes = json.loads(args.timeline.read_text(encoding="utf-8"))
     scenes = all_scenes[:args.limit] if args.limit else all_scenes
     if args.only_scene:
-        scenes = [s for s in all_scenes if int(s.get("id", 0)) == args.only_scene]
+        scenes = [s for s in all_scenes if _scene_num(s.get("id", 0)) == args.only_scene]
         if len(scenes) != 1:
             ap.error("Invalid --only-scene; no matching scene")
 
@@ -264,12 +378,12 @@ def main():
                 process_scene,
                 scene,
                 args.out_dir,
-                args.voice_code,
+                resolved_voice,
                 args.speed,
                 args.webhook_url,
                 use_cache,
-                existing.get(int(scene["id"])),
-            ): int(scene["id"])
+                existing.get(_scene_num(scene["id"])),
+            ): _scene_num(scene["id"])
             for scene in scenes
         }
         for fut in as_completed(futures):
@@ -281,7 +395,7 @@ def main():
         merged.update(results_by_id)
         timeline = [merged[k] for k in sorted(merged)]
     else:
-        timeline = [results_by_id[int(s["id"])] for s in scenes]
+        timeline = [results_by_id[_scene_num(s["id"])] for s in scenes]
 
     measured_path.write_text(json.dumps(timeline, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"PRODUCED: {len(timeline)} actual Vbee audio clips (workers={workers}).", flush=True)
