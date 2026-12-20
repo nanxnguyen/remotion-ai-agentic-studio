@@ -1,7 +1,15 @@
-name: Marvel Doomsday Chibi Demo Vbee (Minh Quan)
+name: Marvel Doomsday Chibi Vbee (Full & Demo)
 on:
   workflow_dispatch:
     inputs:
+      timeline:
+        description: 'Timeline JSON path'
+        required: true
+        default: 'docs/marvel-doomsday-chibi/timeline.json'
+      out_dir:
+        description: 'Output audio directory'
+        required: true
+        default: 'public/audio/marvel-doomsday-chibi'
       voice_code:
         description: 'Vbee voice code (leave auto to lookup Minh Quan with App-Id + Bearer)'
         required: true
@@ -13,7 +21,7 @@ on:
       speed:
         description: 'Narration speed (0.25 - 1.9)'
         required: true
-        default: '1.15'
+        default: '1.12'
 
 permissions:
   contents: read
@@ -117,16 +125,15 @@ jobs:
           fi
           echo "Using Vbee voice_code: $VOICE"
           python3 scripts/gen-story-vbee-batch.py \
-            --timeline docs/marvel-doomsday-chibi/demo-shotlist.json \
-            --out-dir public/audio/marvel-doomsday-chibi-demo \
+            --timeline "${{ inputs.timeline }}" \
+            --out-dir "${{ inputs.out_dir }}" \
             --voice-code "$VOICE" \
             --speed "${{ inputs.speed }}" \
-            --workers 8 \
-            --no-cache \
+            --workers 12 \
             --webhook-url "$VBEE_WEBHOOK_URL"
       - name: Upload Vbee audio artifact
         uses: actions/upload-artifact@v4
         with:
-          name: marvel-doomsday-chibi-demo-vbee
-          path: public/audio/marvel-doomsday-chibi-demo/
+          name: marvel-doomsday-chibi-vbee
+          path: ${{ inputs.out_dir }}/
           retention-days: 14
