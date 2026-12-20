@@ -34,20 +34,24 @@ jobs:
           VOICE="${{ inputs.voice_code }}"
           if [ "$VOICE" = "auto" ]; then
             VOICE=$(python3 - << 'PY'
-          import json, os, urllib.request
+          import json, os, unicodedata, urllib.request
           token = os.environ.get("VBEE_ACCESS_TOKEN", "")
-          req = urllib.request.Request(
-              "https://vbee.vn/api/public/v1/voices",
-              headers={"Authorization": f"Bearer {token}", "Accept": "application/json"},
-          )
-          try:
-              with urllib.request.urlopen(req, timeout=20) as resp:
-                  data = json.loads(resp.read().decode("utf-8"))
-              voices = data.get("result", {}).get("voices", [])
-              match = next((v["code"] for v in voices if "minh" in (v.get("name", "") + v.get("code", "")).lower() and "quan" in (v.get("name", "") + v.get("code", "")).lower()), None)
-              print(match or "hn_minhquan")
-          except Exception:
-              print("hn_minhquan")
+          def norm(s):
+              return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+          for url in ("https://vbee.vn/api/public/v1/voices", "https://api.vbee.vn/v1/voices"):
+              try:
+                  req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                  voices = data.get("result", {}).get("voices", []) if isinstance(data.get("result"), dict) else (data.get("voices") or [])
+                  for v in voices:
+                      txt = norm(str(v.get("name", "")) + " " + str(v.get("code", "")))
+                      if "minh" in txt and "quan" in txt:
+                          print(v["code"])
+                          raise SystemExit(0)
+              except Exception:
+                  pass
+          print("hn_male_minhquan_news_48k-fhg")
           PY
             )
           fi
