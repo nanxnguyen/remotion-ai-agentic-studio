@@ -2,7 +2,7 @@
 name: make-2d-video
 description: "This skill should be used when the user wants a narrated animated video in the Thanh Hai Learn AI 2D style (cinematic stick figures with rim light, moody 2.5D sets, giant face close-ups, freeze-frames, data overlays, blueprint diagrams and low-poly 3D shots), e.g. \"make a 2D video from this voiceover\", \"animate my script\", \"turn this narration into a stick figure video\", \"make a What If video\", \"create an animated explainer from my audio\", or \"do the whole video\", and Vietnamese requests such as \"làm video 2D\", \"làm video người que\", \"dựng video hoạt hình từ giọng đọc\", \"làm video What If\". It runs the full pipeline: install, timestamps (Whisper), story breakdown, style choice, scene building, rendering, music, SFX and final MP4 in 16:9 or 9:16 at 720p to 4K.\n"
 metadata:
-  version: "0.5.1"
+  version: "0.6.0"
   author: Thanh Hai Learn AI
 ---
 
@@ -83,15 +83,12 @@ Read `references/engine-api.md`, `references/animation-principles.md` and the ex
 3. Check motion with `--stills t1,t2,t3` a few frames apart around each action (anticipation, overshoot, landing), or `--from A --to B --scale 0.5` (writes `build/preview.mp4`).
 
 Non-negotiables from the style bible:
-- Rim light on every lit figure.
-- `act()` for pose changes, `exprAt` for faces, `viseme` for quoted lines, `hands` from medium shots up (animation-principles.md).
-- Colours from `mood()`/`S()`.
-- A camera move in every shot.
-- Atmosphere (dust, rain, glows).
-- Moody value structure.
-- Graphics synced to words with `wordTime()`.
-- `V()` for every aspect-dependent value.
-- No `Math.random`/`Date.now`.
+- Rim light on every lit figure + soft radial **cinematic vignette** framing the stage.
+- **Color Scripting (Visual Reset Every 10–12s):** Assign each act/location a distinct time-of-day and dominant palette (e.g., Indigo Moonlit Night → Daylight Slate Stone & Crimson → Warm Amber Study → Golden Sunset → Jade Daylight → Red Firelight) so consecutive scenes never share one monochrome dark backdrop.
+- **3-Plane Parallax & Diegetic Graphics:** Build Far Background (mountains, moon/sun, drifting clouds), Midground Architecture & **in-world diegetic information props** (banners, folding screens, boards, scrolls, podiums — avoid floating modern `roundRect` boxes in mid-air), and Foreground Atmosphere (ground mist, god-rays, motes, corner desk/props). Keep top badges, nameplates, and bottom captions 100% overlap-free.
+- `act()` and expressive named poses (`present`, `gavelSlam`, `decree`, `cower`) for real physical acting, `exprAt` for faces, `viseme` for quoted lines, `hands` from medium shots up, and short 2–4 word stage callout bubbles where dramatic exchanges benefit.
+- **Motivated Transitions (`engine/player.js`):** Drive `shot.in` by story psychology — `whip` (`dir: ±1` + `"mblur": 3`) for A ↔ B contrasts & match-on-action swings, `zoom` for mechanism dives, `dip` for era/time jumps, `flash` on impacts/punchlines, and `cut` across alternating `wide` → `medium` → `closeup` shots (never 3 identical shot sizes in a row).
+- Colours from `mood()`/`S()`, a camera move in every shot, graphics synced to words with `wordTime()`, `V()` for every aspect-dependent value, and zero `Math.random`/`Date.now`.
 
 ## Stage 7: Sound
 Read `references/sound-design.md`. Fill `story/shots.json` → `music` (contiguous mood sections) and add per-shot `sfx` cues and `amb` beds. Mixing happens after the final render (Stage 8), or run `python audio/mix.py --project projects/<slug>` now to audition `build/mix.wav`.
